@@ -8,10 +8,8 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
           <div className="flex items-center gap-2">
-            <span className="w-8 h-8 rounded bg-indigo-600 flex items-center justify-center text-white font-bold">
-              F
-            </span>
-            <span className="font-bold text-xl text-gray-800 tracking-tight">FinanceTracker</span>
+            <img src="/money-bag.png" alt="Logo" className="w-10 h-10 object-contain" />
+            <span className="font-bold text-xl text-gray-800 tracking-tight">Ctrl + Alt + Debt</span>
           </div>
 
           <div className="flex items-center gap-4">

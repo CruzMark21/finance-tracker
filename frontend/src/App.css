@@ -1,3 +1,50 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background: #0b1120;
+    color: #e5e7eb;
+  }
+
+  input,
+  textarea,
+  select {
+    background: #111827;
+    color: #f3f4f6;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #6b7280;
+  }
+}
+
+.bg-gray-100 { background-color: #0b1120 !important; }
+.bg-white { background-color: #111827 !important; }
+.bg-gray-50 { background-color: #172033 !important; }
+.bg-gray-200 { background-color: #243047 !important; }
+
+.text-gray-900,
+.text-gray-800 { color: #f3f4f6 !important; }
+.text-gray-700,
+.text-gray-600 { color: #cbd5e1 !important; }
+.text-gray-500,
+.text-gray-400 { color: #94a3b8 !important; }
+
+.border-gray-200,
+.border-gray-100,
+.divide-gray-200,
+.divide-gray-100 { border-color: #293548 !important; }
+
+.hover\:bg-gray-50:hover,
+.hover\:bg-gray-100:hover,
+.hover\:bg-gray-300:hover { background-color: #1f2937 !important; }
+
+.shadow,
+.shadow-sm,
+.shadow-lg { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28) !important; }
