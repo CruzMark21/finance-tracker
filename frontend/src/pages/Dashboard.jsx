@@ -129,6 +129,21 @@ export default function Dashboard() {
     }
   }
 
+  async function deleteTransaction(transactionId, description) {
+    if (!window.confirm(`Delete "${description}"?`)) return;
+
+    try {
+      const response = await fetch(`http://localhost:8000/api/transactions/${transactionId}`, {
+        method: 'DELETE',
+      });
+
+      if (!response.ok) throw new Error('Could not delete the transaction.');
+      await loadData();
+    } catch (error) {
+      alert(error.message);
+    }
+  }
+
   const handleFormChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
@@ -245,6 +260,7 @@ export default function Dashboard() {
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
                 <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
@@ -265,6 +281,17 @@ export default function Dashboard() {
                   </td>
                   <td className="px-6 py-4 text-sm text-right text-gray-700">
                     {formatPeso(tx.amount.toFixed(2))}
+                  </td>
+                  <td className="px-6 py-4 text-center">
+                    <button
+                      onClick={() => deleteTransaction(tx.id, tx.description)}
+                      className="text-red-600 hover:text-red-800 transition"
+                      title="Delete transaction"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                      </svg>
+                    </button>
                   </td>
                 </tr>
               ))}
